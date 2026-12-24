@@ -1,0 +1,12 @@
+# File NetBeans tu sinh khi build
+build/
+dist/
+*.class
+
+# Cau hinh rieng cua tung may
+nbproject/private/
+
+# File rac he dieu hanh
+.DS_Store
+Thumbs.db
+desktop.ini
