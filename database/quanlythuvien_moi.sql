@@ -58,7 +58,12 @@ CREATE TABLE IF NOT EXISTS sach (
 CREATE TABLE IF NOT EXISTS doc_gia (
   ma_doc_gia INT AUTO_INCREMENT PRIMARY KEY,
   ho_ten VARCHAR(100) NOT NULL,
-  so_dien_thoai VARCHAR(15)
+  so_dien_thoai VARCHAR(15),
+  ngay_sinh DATE,
+  gioi_tinh VARCHAR(10),
+  dia_chi VARCHAR(255),
+  email VARCHAR(100) UNIQUE,
+  trang_thai VARCHAR(20) NOT NULL DEFAULT 'HOAT_DONG'
 );
 
 CREATE TABLE IF NOT EXISTS tai_khoan (
@@ -67,6 +72,7 @@ CREATE TABLE IF NOT EXISTS tai_khoan (
   mat_khau VARCHAR(255) NOT NULL,
   quyen VARCHAR(20) NOT NULL DEFAULT 'DOC_GIA',
   ma_doc_gia INT UNIQUE,
+  trang_thai VARCHAR(20) NOT NULL DEFAULT 'HOAT_DONG',
   FOREIGN KEY (ma_doc_gia) REFERENCES doc_gia(ma_doc_gia)
 );
 
