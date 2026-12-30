@@ -16,6 +16,7 @@ public class UI_MainThuNghiemFrame extends javax.swing.JFrame {
         if ("ADMIN".equals(tk.getQuyen())) {
             tabChinh.addTab("Quản lý độc giả", new UI_DocgiaPanel());
             tabChinh.addTab("Quản lý tài khoản", new UI_TaiKhoanPanel());
+            tabChinh.addTab("Quản lý nội quy", new UI_NoiQuyPanel());
         } else {
             JPanel pnlDocGia = new JPanel(new BorderLayout());
             JLabel lbl = new JLabel("Đăng nhập thành công với tài khoản ĐỘC GIẢ (Mã ĐG: "
