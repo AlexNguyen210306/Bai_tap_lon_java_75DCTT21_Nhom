@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+  <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"><Property name="horizontalGap" type="int" value="6"/><Property name="verticalGap" type="int" value="6"/></Layout>
+  <SubComponents>
+    <Container class="javax.swing.JPanel" name="pnlTren">
+      <Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="North"/></Constraint></Constraints>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"></Layout>
+      <SubComponents>
+        <Container class="javax.swing.JPanel" name="pnlForm">
+          <Properties><Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo"><TitledBorder title="Thông tin đặt sách"/></Border></Property></Properties>
+          <Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="Center"/></Constraint></Constraints>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout"><Property name="columns" type="int" value="2"/><Property name="rows" type="int" value="6"/><Property name="horizontalGap" type="int" value="8"/><Property name="verticalGap" type="int" value="6"/></Layout>
+          <SubComponents><Component class="javax.swing.JLabel" name="lblMaDatSach"><Properties><Property name="text" type="java.lang.String" value="Mã đặt sách:"/></Properties></Component><Component class="javax.swing.JTextField" name="txtMaDatSach"><Properties><Property name="editable" type="boolean" value="false"/></Properties></Component>
+<Component class="javax.swing.JLabel" name="lblMaDocGia"><Properties><Property name="text" type="java.lang.String" value="Mã độc giả:"/></Properties></Component><Component class="javax.swing.JTextField" name="txtMaDocGia"></Component>
+<Component class="javax.swing.JLabel" name="lblMaSach"><Properties><Property name="text" type="java.lang.String" value="Mã sách:"/></Properties></Component><Component class="javax.swing.JTextField" name="txtMaSach"></Component>
+<Component class="javax.swing.JLabel" name="lblSoLuong"><Properties><Property name="text" type="java.lang.String" value="Số lượng:"/></Properties></Component><Component class="javax.swing.JTextField" name="txtSoLuong"></Component>
+<Component class="javax.swing.JLabel" name="lblNgayDat"><Properties><Property name="text" type="java.lang.String" value="Ngày đặt (yyyy-MM-dd):"/></Properties></Component><Component class="javax.swing.JTextField" name="txtNgayDat"></Component>
+<Component class="javax.swing.JLabel" name="lblTrangThai"><Properties><Property name="text" type="java.lang.String" value="Trạng thái:"/></Properties></Component><Component class="javax.swing.JTextField" name="txtTrangThai"></Component></SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="pnlNut">
+          <Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="South"/></Constraint></Constraints>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout"><Property name="alignment" type="int" value="0"/></Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="lblTim"><Properties><Property name="text" type="java.lang.String" value="Từ khóa:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtTim"><Properties><Property name="columns" type="int" value="12"/></Properties></Component>
+            <Component class="javax.swing.JButton" name="btnThem"><Properties><Property name="text" type="java.lang.String" value="Thêm"/></Properties></Component>
+<Component class="javax.swing.JButton" name="btnSua"><Properties><Property name="text" type="java.lang.String" value="Sửa"/></Properties></Component>
+<Component class="javax.swing.JButton" name="btnXoa"><Properties><Property name="text" type="java.lang.String" value="Xóa"/></Properties></Component>
+<Component class="javax.swing.JButton" name="btnLamMoi"><Properties><Property name="text" type="java.lang.String" value="Làm mới"/></Properties></Component>
+<Component class="javax.swing.JButton" name="btnTim"><Properties><Property name="text" type="java.lang.String" value="Tìm"/></Properties></Component>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+      <Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="Center"/></Constraint></Constraints>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents><Component class="javax.swing.JTable" name="tblDuLieu"></Component></SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="lblTong">
+      <Properties><Property name="text" type="java.lang.String" value="Tổng số: 0"/></Properties>
+      <Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="South"/></Constraint></Constraints>
+    </Component>
+  </SubComponents>
+</Form>
+
