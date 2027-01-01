@@ -40,16 +40,16 @@ Tên gói giống tên nhánh nhưng viết thường hết, ví dụ nhánh `Da
 | 3. Hoàng | Độc giả | `DocGia` | `DocGiaDAO` | `DocGiaPanel` | `doc_gia` |
 | 3. Hoàng | Nội quy | `NoiQuy` | `NoiQuyDAO` | `NoiQuyPanel` | `noi_quy` |
 | 3. Hoàng | Tài khoản | `TaiKhoan` | `TaiKhoanDAO` | `TaiKhoanPanel` | `tai_khoan` |
-| 4. Trưởng nhóm | Phiếu mượn | `PhieuMuon` | `PhieuMuonDAO` | `PhieuMuonPanel` | `phieu_muon`, `chi_tiet_phieu_muon` |
-| 4. Trưởng nhóm | Phiếu trả | `PhieuTra` | `PhieuTraDAO` | `PhieuTraPanel` | `phieu_tra`, `chi_tiet_phieu_tra` |
-| 4. Trưởng nhóm | Vi phạm | `ViPham` | `ViPhamDAO` | `ViPhamPanel` | `vi_pham` |
+| 4. Trưởng nhóm | Phiếu mượn | `Model_PhieuMuon` | `Dao_PhieuMuon` | `UI_PhieuMuonPanel` | `phieu_muon`, `chi_tiet_phieu_muon` |
+| 4. Trưởng nhóm | Phiếu trả | `Model_PhieuTra` | `Dao_PhieuTra` | `UI_PhieuTraPanel` | `phieu_tra`, `chi_tiet_phieu_tra` |
+| 4. Trưởng nhóm | Vi phạm | `Model_ViPham` | `Dao_ViPham` | `UI_ViPhamPanel` | `vi_pham` |
 | 5. Nam | Giỏ sách | `GioSach` | `GioSachDAO` | `GioSachPanel` | `gio_sach` |
 | 5. Nam | Đặt sách | `DatSach` | `DatSachDAO` | `DatSachPanel` | `dat_sach` |
 | 5. Nam | Đề xuất sách | `DeXuat` | `DeXuatDAO` | `DeXuatPanel` | `de_xuat` |
 
 ## File dùng chung: chỉ trưởng nhóm sửa
 
-- `src/chung`: `DBConnect`, `TienIch`, `MatKhau`, `Phien`, `DangNhapDAO`, `MainFrame`, `LoginFrame`
+- `src/chung`: `DBConnect`, `TienIch`, `MatKhau`, `Phien`, `UI_MainFrame` (màn hình đăng nhập dùng `UI_DangNhapFrame` của Hoàng)
 - `database/quanlythuvien_moi.sql`: tạo bảng và dữ liệu mẫu
 - Thư mục `nbproject`, `lib`
 

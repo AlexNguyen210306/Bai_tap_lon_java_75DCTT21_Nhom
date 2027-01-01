@@ -161,6 +161,11 @@ CREATE TABLE IF NOT EXISTS de_xuat (
   FOREIGN KEY (ma_doc_gia) REFERENCES doc_gia(ma_doc_gia)
 );
 
+-- TÀI KHOẢN QUẢN LÝ ĐẦU TIÊN: admin / admin123
+-- SHA2(..., 256) cho ra đúng chuỗi mà MatKhau.bam tạo trong Java
+INSERT IGNORE INTO tai_khoan (ten_dang_nhap, mat_khau, quyen) VALUES
+('admin', SHA2('admin123', 256), 'ADMIN');
+
 -- NỘI QUY BAN ĐẦU (code Java tìm theo mã 1 đến 5 nên không đổi mã)
 INSERT IGNORE INTO noi_quy (ma_noi_quy, ten_noi_quy, noi_dung, gia_tri) VALUES
 (1, 'Số sách mượn tối đa', 'Mỗi độc giả được giữ tối đa 3 cuốn cùng lúc', 3),

@@ -1,5 +1,7 @@
 package nguoi_dung;
 
+import chung.Phien;
+import chung.UI_MainFrame;
 import java.sql.SQLException;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
@@ -107,7 +109,8 @@ public class UI_DangNhapFrame extends javax.swing.JFrame {
                 return;
             }
             dispose();
-            new UI_MainThuNghiemFrame(tk).setVisible(true);
+            Phien.batDau(tk.getTenDangNhap(), tk.getQuyen(), tk.getMaDocGia());
+            new UI_MainFrame().setVisible(true);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,
                     "Không kết nối được CSDL:\n" + e.getMessage(),
