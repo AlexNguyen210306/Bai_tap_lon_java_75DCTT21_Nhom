@@ -173,3 +173,65 @@ INSERT IGNORE INTO noi_quy (ma_noi_quy, ten_noi_quy, noi_dung, gia_tri) VALUES
 (3, 'Phạt trả muộn', 'Trả muộn bị phạt 5000 đồng mỗi ngày', 5000),
 (4, 'Giữ gìn sách', 'Không viết, vẽ, xé hoặc làm bẩn sách', NULL),
 (5, 'Không làm mất sách', 'Làm mất sách phải đền tiền cho thư viện', NULL);
+
+-- DỮ LIỆU MẪU CHO PHẦN YÊU CẦU CỦA ĐỘC GIẢ
+USE quanlythuvien_moi;
+
+INSERT INTO the_loai (ten_the_loai)
+SELECT 'Văn học' WHERE NOT EXISTS
+  (SELECT 1 FROM the_loai WHERE ten_the_loai = 'Văn học');
+
+INSERT INTO tac_gia (ten_tac_gia, quoc_tich)
+SELECT 'Nguyễn Nhật Ánh', 'Việt Nam' WHERE NOT EXISTS
+  (SELECT 1 FROM tac_gia WHERE ten_tac_gia = 'Nguyễn Nhật Ánh');
+
+INSERT INTO nha_xuat_ban (ten_nha_xuat_ban)
+SELECT 'NXB Trẻ' WHERE NOT EXISTS
+  (SELECT 1 FROM nha_xuat_ban WHERE ten_nha_xuat_ban = 'NXB Trẻ');
+
+INSERT INTO doc_gia (ho_ten)
+SELECT 'Độc giả mẫu Nam' WHERE NOT EXISTS
+  (SELECT 1 FROM doc_gia WHERE ho_ten = 'Độc giả mẫu Nam');
+
+SET @the_loai = (SELECT MIN(ma_the_loai) FROM the_loai WHERE ten_the_loai = 'Văn học');
+SET @tac_gia = (SELECT MIN(ma_tac_gia) FROM tac_gia WHERE ten_tac_gia = 'Nguyễn Nhật Ánh');
+SET @nxb = (SELECT MIN(ma_nha_xuat_ban) FROM nha_xuat_ban WHERE ten_nha_xuat_ban = 'NXB Trẻ');
+SET @doc_gia = (SELECT MIN(ma_doc_gia) FROM doc_gia WHERE ho_ten = 'Độc giả mẫu Nam');
+
+INSERT INTO sach (ten_sach, so_luong, ma_the_loai, ma_tac_gia, ma_nha_xuat_ban)
+SELECT 'Mắt biếc', 5, @the_loai, @tac_gia, @nxb WHERE NOT EXISTS
+  (SELECT 1 FROM sach WHERE ten_sach = 'Mắt biếc');
+
+INSERT INTO sach (ten_sach, so_luong, ma_the_loai, ma_tac_gia, ma_nha_xuat_ban)
+SELECT 'Cho tôi xin một vé đi tuổi thơ', 5, @the_loai, @tac_gia, @nxb WHERE NOT EXISTS
+  (SELECT 1 FROM sach WHERE ten_sach = 'Cho tôi xin một vé đi tuổi thơ');
+
+INSERT INTO sach (ten_sach, so_luong, ma_the_loai, ma_tac_gia, ma_nha_xuat_ban)
+SELECT 'Tôi thấy hoa vàng trên cỏ xanh', 5, @the_loai, @tac_gia, @nxb WHERE NOT EXISTS
+  (SELECT 1 FROM sach WHERE ten_sach = 'Tôi thấy hoa vàng trên cỏ xanh');
+
+SET @s1 = (SELECT MIN(ma_sach) FROM sach WHERE ten_sach = 'Mắt biếc');
+SET @s2 = (SELECT MIN(ma_sach) FROM sach WHERE ten_sach = 'Cho tôi xin một vé đi tuổi thơ');
+SET @s3 = (SELECT MIN(ma_sach) FROM sach WHERE ten_sach = 'Tôi thấy hoa vàng trên cỏ xanh');
+
+INSERT INTO gio_sach (ma_doc_gia, ma_sach, so_luong)
+SELECT @doc_gia, s.ma_sach, 1 FROM sach s
+WHERE s.ma_sach IN (@s1, @s2, @s3)
+  AND NOT EXISTS (SELECT 1 FROM gio_sach g WHERE g.ma_doc_gia = @doc_gia AND g.ma_sach = s.ma_sach);
+
+INSERT INTO dat_sach (ma_doc_gia, ma_sach, so_luong, ngay_dat, trang_thai)
+SELECT @doc_gia, s.ma_sach, 1, CURRENT_DATE, 'CHO_DUYET' FROM sach s
+WHERE s.ma_sach IN (@s1, @s2, @s3)
+  AND NOT EXISTS (SELECT 1 FROM dat_sach d WHERE d.ma_doc_gia = @doc_gia AND d.ma_sach = s.ma_sach);
+
+INSERT INTO de_xuat (ma_doc_gia, ten_sach, ly_do, trang_thai)
+SELECT @doc_gia, 'Dế Mèn phiêu lưu ký', 'Bổ sung sách văn học thiếu nhi', 'CHO_DUYET'
+WHERE NOT EXISTS (SELECT 1 FROM de_xuat WHERE ma_doc_gia = @doc_gia AND ten_sach = 'Dế Mèn phiêu lưu ký');
+
+INSERT INTO de_xuat (ma_doc_gia, ten_sach, ly_do, trang_thai)
+SELECT @doc_gia, 'Đất rừng phương Nam', 'Thêm sách cho độc giả tham khảo', 'CHO_DUYET'
+WHERE NOT EXISTS (SELECT 1 FROM de_xuat WHERE ma_doc_gia = @doc_gia AND ten_sach = 'Đất rừng phương Nam');
+
+INSERT INTO de_xuat (ma_doc_gia, ten_sach, ly_do, trang_thai)
+SELECT @doc_gia, 'Tuổi thơ dữ dội', 'Bổ sung truyện lịch sử', 'CHO_DUYET'
+WHERE NOT EXISTS (SELECT 1 FROM de_xuat WHERE ma_doc_gia = @doc_gia AND ten_sach = 'Tuổi thơ dữ dội');
